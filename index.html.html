@@ -1,0 +1,493 @@
+">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModismosApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom right, #e0f2fe, #bfdbfe);
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            width: 100%;
+            padding: 2rem;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        .page-transition {
+            animation: fadeOut 0.5s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #4b5563;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+            transform: translateY(-2px);
+        }
+        .svg-icon {
+            width: 50px;
+            height: 50px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .svg-icon:hover {
+            transform: scale(1.1);
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app" class="container">
+    <!-- Contenedor principal de la aplicación -->
+    <div id="home-section" class="card text-center transition-opacity duration-500 ease-in-out">
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">¡Idiom-Aventura!</h1>
+        <p class="text-lg text-gray-600 mb-8">Descubre el fascinante mundo de los modismos en inglés y colombianos.</p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="p-6 bg-blue-50 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg cursor-pointer" onclick="showSection('study')">
+                <div class="flex justify-center mb-4">
+                    <svg class="svg-icon text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.835 5.485 9.294 5 7.75 5c-3.1 0-5.625 2.525-5.625 5.625S4.65 16.25 7.75 16.25c1.544 0 3.085-0.485 4.25-1.25m0-13C13.165 5.485 14.706 5 16.25 5c3.1 0 5.625 2.525 5.625 5.625S19.35 16.25 16.25 16.25c-1.544 0-3.085-0.485-4.25-1.25"></path></svg>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-2">Zona de Estudio</h2>
+                <p class="text-gray-600">Aprende los modismos más populares y su significado.</p>
+            </div>
+            
+            <div class="p-6 bg-green-50 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg cursor-pointer" onclick="showSection('evaluation-form')">
+                <div class="flex justify-center mb-4">
+                    <svg class="svg-icon text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M17 12a1 1 0 11-2 0 1 1 0 012 0zm0 4a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-2">Zona de Evaluación</h2>
+                <p class="text-gray-600">Pon a prueba tu conocimiento con nuestro quiz.</p>
+            </div>
+
+            <div class="p-6 bg-purple-50 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg cursor-pointer" onclick="showSection('pronunciation')">
+                <div class="flex justify-center mb-4">
+                    <svg class="svg-icon text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-2">Práctica de Pronunciación</h2>
+                <p class="text-gray-600">Graba tu voz y recibe retroalimentación.</p>
+            </div>
+            
+            <div class="p-6 bg-orange-50 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg cursor-pointer" onclick="showSection('colombian-idioms')">
+                <div class="flex justify-center mb-4">
+                    <svg class="svg-icon text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21.75l-7.5-3.35V5.5l7.5 3.35L19.5 5.5v12.9l-7.5 3.35zM12 21.75V8.85"></path></svg>
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-2">Modismos Colombianos</h2>
+                <p class="text-gray-600">Compara con los modismos de tu región.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de estudio de modismos -->
+    <div id="study-section" class="card hidden">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Zona de Estudio: Modismos Populares</h2>
+        <div id="idioms-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Los modismos se cargarán aquí dinámicamente -->
+        </div>
+        <button onclick="showSection('home')" class="btn-secondary mt-8 mx-auto block">Volver</button>
+    </div>
+
+    <!-- Formulario de evaluación -->
+    <div id="evaluation-form-section" class="card hidden">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Registro de Evaluación</h2>
+        <form id="evaluation-form" class="space-y-4">
+            <div>
+                <label for="student-name" class="block text-gray-700 font-bold mb-2">Nombre:</label>
+                <input type="text" id="student-name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+                <label for="student-course" class="block text-gray-700 font-bold mb-2">Curso (7°):</label>
+                <input type="text" id="student-course" name="course" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <button type="submit" class="btn-primary w-full flex justify-center items-center">
+                <span id="form-submit-text">Acceder a la Evaluación</span>
+                <div id="form-loader" class="loader ml-2 hidden"></div>
+            </button>
+        </form>
+        <button onclick="showSection('home')" class="btn-secondary mt-4 w-full">Volver</button>
+    </div>
+
+    <!-- Sección de evaluación (quiz) -->
+    <div id="evaluation-section" class="card hidden">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Evaluación de Modismos</h2>
+        <form id="quiz-form" class="space-y-6">
+            <!-- Las preguntas del quiz se cargarán aquí dinámicamente -->
+        </form>
+        <button id="submit-quiz-btn" class="btn-primary w-full mt-6 flex justify-center items-center">
+            <span id="quiz-submit-text">Enviar Evaluación</span>
+            <div id="quiz-loader" class="loader ml-2 hidden"></div>
+        </button>
+    </div>
+
+    <!-- Sección de práctica de pronunciación -->
+    <div id="pronunciation-section" class="card hidden text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Práctica de Pronunciación</h2>
+        <p class="text-lg text-gray-600 mb-4">¡Di la frase que aparece en pantalla y veamos qué tal lo haces!</p>
+        <p id="pronunciation-phrase" class="text-2xl font-bold text-blue-600 mb-6">"Break a leg"</p>
+        <button id="record-btn" class="btn-primary flex items-center mx-auto mb-4">
+            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            Grabar
+        </button>
+        <div id="pronunciation-feedback" class="mt-4 p-4 rounded-xl hidden"></div>
+        <button onclick="showSection('home')" class="btn-secondary mt-6 mx-auto block">Volver</button>
+    </div>
+
+    <!-- Sección de modismos colombianos -->
+    <div id="colombian-idioms-section" class="card hidden">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Modismos Colombianos</h2>
+        <p class="text-lg text-gray-600 mb-8">Descubre cómo nos expresamos en Colombia y compáralo con el inglés.</p>
+        <div id="colombian-idioms-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Los modismos colombianos se cargarán aquí -->
+        </div>
+        <button onclick="showSection('home')" class="btn-secondary mt-8 mx-auto block">Volver</button>
+    </div>
+
+</div>
+
+<!-- Modal de retroalimentación -->
+<div id="modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden flex justify-center items-center p-4">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-sm text-center">
+        <h3 id="modal-title" class="text-2xl font-bold mb-4"></h3>
+        <p id="modal-message" class="text-gray-700 mb-6"></p>
+        <button id="modal-close-btn" class="btn-primary">Aceptar</button>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-NTmM7Pc7EwVnjOQcFmMJdiLgE5Uhc0llgkYchSXYOPGfzGW_aUYpXG6oNQ5bacmt/exec"; // REEMPLAZA ESTA URL
+    
+    // --- Datos de la aplicación ---
+    const englishIdioms = [
+        { idiom: "Break a leg", meaning: "¡Buena suerte!", example: "You have a big presentation today. Break a leg!" },
+        { idiom: "Piece of cake", meaning: "Pan comido (muy fácil)", example: "The test was a piece of cake." },
+        { idiom: "To hit the books", meaning: "Ponerse a estudiar", example: "I have to hit the books tonight, I have a big exam tomorrow." },
+        { idiom: "Spill the beans", meaning: "Contar un secreto, revelar la sorpresa", example: "Don't spill the beans about the surprise party!" },
+        { idiom: "Go the extra mile", meaning: "Hacer un esfuerzo extra", example: "She always goes the extra mile for her students." },
+        { idiom: "Under the weather", meaning: "Sentirse mal (enfermo)", example: "I'm feeling a bit under the weather today." },
+        { idiom: "A dime a dozen", meaning: "Común, de poco valor", example: "Good programmers are not a dime a dozen." },
+        { idiom: "Let the cat out of the bag", meaning: "Revelar un secreto sin querer", example: "He accidentally let the cat out of the bag about the engagement." },
+        { idiom: "Bite the bullet", meaning: "Afrontar una situación difícil con valor", example: "You have to bite the bullet and finish your homework." },
+        { idiom: "To feel blue", meaning: "Estar triste", example: "She's feeling a bit blue because her favorite show ended." },
+    ];
+
+    const quizQuestions = [
+        { question: "Si le deseas 'Break a leg' a alguien, ¿qué significa?", answer: "¡Buena suerte!", options: ["¡Ten cuidado!", "¡Buena suerte!", "¡Pórtate bien!", "¡Rompe una pierna!"] },
+        { question: "El examen fue 'a piece of cake'. ¿Qué quiere decir?", answer: "Fue muy fácil.", options: ["Fue muy difícil.", "Fue muy delicioso.", "Fue muy largo.", "Fue muy fácil."] },
+        { question: "Cuando dices que vas a 'hit the books', ¿qué vas a hacer?", answer: "Ponerte a estudiar.", options: ["Golpear libros.", "Leer mucho.", "Ponerte a estudiar.", "Hacer ejercicio."] },
+        { question: "Si 'spill the beans' de una fiesta sorpresa, ¿qué hiciste?", answer: "Revelaste el secreto sin querer.", options: ["Regaste los frijoles.", "Revelaste el secreto sin querer.", "Preparaste una comida.", "Comiste frijoles."] },
+        { question: "Ir 'the extra mile' significa...", answer: "Hacer un esfuerzo extra.", options: ["Caminar una milla más.", "Hacer un esfuerzo extra.", "Llegar tarde.", "Trabajar menos."] },
+        { question: "Si alguien está 'under the weather', ¿cómo se siente?", answer: "Enfermo.", options: ["En la playa.", "Bajo la lluvia.", "Enfermo.", "Cansado."] },
+        { question: "Si un objeto es 'a dime a dozen', es...", answer: "Muy común.", options: ["Muy valioso.", "Muy común.", "Muy raro.", "Muy costoso."] },
+        { question: "Si 'let the cat out of the bag', ¿qué sucedió?", answer: "Revelaste un secreto sin querer.", options: ["Dejaste salir un gato de una bolsa.", "Compraste un gato.", "Revelaste un secreto sin querer.", "Hiciste un truco de magia."] },
+        { question: "Si tienes que 'bite the bullet', ¿qué debes hacer?", answer: "Afrontar una situación difícil.", options: ["Comer una bala.", "Afrontar una situación difícil.", "Disparar un arma.", "Ser cobarde."] },
+        { question: "Decir 'I feel blue' es una forma de decir que...", answer: "Estás triste.", options: ["Estás de buen humor.", "Estás triste.", "Te gusta el color azul.", "Estás en el cielo."] },
+    ];
+    
+    const colombianIdioms = [
+        { idiom: "Echar un piropo", meaning: "Decirle algo bonito a alguien, un cumplido.", related: "Relacionado con 'To pay a compliment' (hacer un cumplido)." },
+        { idiom: "Estar mamando gallo", meaning: "Estar perdiendo el tiempo o tomándole el pelo a alguien.", related: "Relacionado con 'To waste time' (perder el tiempo) o 'To pull someone's leg' (tomarle el pelo a alguien)." },
+        { idiom: "Dar papaya", meaning: "Dar una oportunidad para que algo malo pase.", related: "No tiene un equivalente directo, pero se usa para decir que no seas descuidado ('Don't be careless')." },
+        { idiom: "Ser un bacán", meaning: "Ser una persona muy chévere, amable o genial.", related: "Relacionado con 'To be a cool person' (ser una persona genial)." },
+        { idiom: "Hacer una vaca", meaning: "Recolectar dinero entre varias personas para un fin común.", related: "Relacionado con 'To chip in' (poner dinero en conjunto)." },
+        { idiom: "Parar bola", meaning: "Prestar atención.", related: "Relacionado con 'To pay attention' (prestar atención)." },
+    ];
+
+    // --- Variables y referencias a elementos del DOM ---
+    const sections = ['home', 'study', 'evaluation-form', 'evaluation', 'pronunciation', 'colombian-idioms'];
+    const appContainer = document.getElementById('app');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const evaluationForm = document.getElementById('evaluation-form');
+    const quizForm = document.getElementById('quiz-form');
+    const submitQuizBtn = document.getElementById('submit-quiz-btn');
+    const formSubmitText = document.getElementById('form-submit-text');
+    const formLoader = document.getElementById('form-loader');
+    const quizSubmitText = document.getElementById('quiz-submit-text');
+    const quizLoader = document.getElementById('quiz-loader');
+    const recordBtn = document.getElementById('record-btn');
+    const pronunciationFeedback = document.getElementById('pronunciation-feedback');
+    const pronunciationPhrase = document.getElementById('pronunciation-phrase');
+    let studentInfo = {};
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    let currentQuizIdiom = "Break a leg";
+
+    // --- Funciones principales de la aplicación ---
+    function showSection(sectionId) {
+        // Transición de secciones con animación
+        const currentSection = appContainer.querySelector('.card:not(.hidden)');
+        if (currentSection) {
+            currentSection.classList.add('page-transition');
+            setTimeout(() => {
+                currentSection.classList.add('hidden');
+                currentSection.classList.remove('page-transition');
+                document.getElementById(`${sectionId}-section`).classList.remove('hidden');
+            }, 500);
+        } else {
+            document.getElementById(`${sectionId}-section`).classList.remove('hidden');
+        }
+    }
+
+    function showModal(title, message) {
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+        modal.classList.remove('hidden');
+    }
+
+    modalCloseBtn.onclick = () => {
+        modal.classList.add('hidden');
+    };
+
+    function renderIdioms() {
+        const idiomsList = document.getElementById('idioms-list');
+        idiomsList.innerHTML = '';
+        englishIdioms.forEach(idiom => {
+            const div = document.createElement('div');
+            div.className = 'p-6 bg-gray-50 rounded-xl';
+            div.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-2">${idiom.idiom}</h3>
+                <p class="text-gray-600 mb-2"><strong>Significado:</strong> ${idiom.meaning}</p>
+                <p class="text-gray-600"><strong>Ejemplo:</strong> <em>"${idiom.example}"</em></p>
+            `;
+            idiomsList.appendChild(div);
+        });
+    }
+
+    function renderColombianIdioms() {
+        const idiomsList = document.getElementById('colombian-idioms-list');
+        idiomsList.innerHTML = '';
+        colombianIdioms.forEach(idiom => {
+            const div = document.createElement('div');
+            div.className = 'p-6 bg-gray-50 rounded-xl';
+            div.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-2">${idiom.idiom}</h3>
+                <p class="text-gray-600 mb-2"><strong>Significado:</strong> ${idiom.meaning}</p>
+                <p class="text-gray-600"><strong>Relación:</strong> ${idiom.related}</p>
+            `;
+            idiomsList.appendChild(div);
+        });
+    }
+
+    function renderQuiz() {
+        const quizContainer = document.getElementById('quiz-form');
+        quizContainer.innerHTML = '';
+        quizQuestions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'p-6 bg-gray-50 rounded-xl';
+            questionDiv.innerHTML = `<p class="font-bold text-gray-800 mb-4">${index + 1}. ${q.question}</p>`;
+            q.options.sort(() => 0.5 - Math.random()); // Mezcla las opciones
+            q.options.forEach(option => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'mb-2';
+                optionDiv.innerHTML = `
+                    <input type="radio" id="q${index}-opt${option.replace(/\s/g, '-')}" name="question${index}" value="${option}" class="mr-2">
+                    <label for="q${index}-opt${option.replace(/\s/g, '-')}" class="text-gray-700">${option}</label>
+                `;
+                questionDiv.appendChild(optionDiv);
+            });
+            quizContainer.appendChild(questionDiv);
+        });
+    }
+
+    evaluationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        studentInfo = {
+            name: document.getElementById('student-name').value,
+            course: document.getElementById('student-course').value,
+        };
+        showSection('evaluation');
+        renderQuiz();
+    });
+
+    submitQuizBtn.addEventListener('click', () => {
+        let score = 0;
+        let answeredQuestions = 0;
+        quizQuestions.forEach((q, index) => {
+            const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+            if (selectedOption) {
+                answeredQuestions++;
+                if (selectedOption.value === q.answer) {
+                    score++;
+                }
+            }
+        });
+
+        if (answeredQuestions < quizQuestions.length) {
+            showModal("Atención", "Por favor, responde todas las preguntas antes de enviar.");
+            return;
+        }
+
+        const finalScore = score;
+        const finalPercentage = (finalScore / quizQuestions.length) * 10;
+        
+        // Enviar datos al Google Apps Script
+        submitQuizBtn.disabled = true;
+        quizSubmitText.classList.add('hidden');
+        quizLoader.classList.remove('hidden');
+
+        fetch(GOOGLE_APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors', // Importante para Google Apps Script
+            cache: 'no-cache',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: studentInfo.name,
+                course: studentInfo.course,
+                score: finalScore,
+                finalPercentage: finalPercentage.toFixed(2)
+            })
+        }).then(() => {
+            showModal("Evaluación Completa", `¡Tu puntaje es ${finalScore} de 10! Tu nota final es: ${finalPercentage.toFixed(2)} / 10.`);
+            showSection('home');
+        }).catch(error => {
+            console.error('Error al enviar los datos:', error);
+            showModal("Error", "Ocurrió un error al enviar tu puntaje. Inténtalo de nuevo.");
+        }).finally(() => {
+            submitQuizBtn.disabled = false;
+            quizSubmitText.classList.remove('hidden');
+            quizLoader.classList.add('hidden');
+        });
+    });
+
+    // --- Funcionalidad de Pronunciación ---
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    let isRecording = false;
+
+    recordBtn.addEventListener('click', () => {
+        if (!isRecording) {
+            startRecording();
+        }
+    });
+
+    function startRecording() {
+        isRecording = true;
+        recordBtn.innerHTML = `
+            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            Grabando...
+        `;
+        recordBtn.disabled = true;
+        pronunciationFeedback.textContent = 'Escuchando...';
+        pronunciationFeedback.className = 'mt-4 p-4 rounded-xl bg-yellow-100 text-yellow-800 block';
+
+        recognition.start();
+
+        // Elegir una frase aleatoria para practicar
+        const randomIdiom = englishIdioms[Math.floor(Math.random() * englishIdioms.length)];
+        currentQuizIdiom = randomIdiom.idiom;
+        pronunciationPhrase.textContent = currentQuizIdiom;
+        
+        // Opcional: Para darle un ejemplo de pronunciación
+        const utterance = new SpeechSynthesisUtterance(currentQuizIdiom);
+        utterance.lang = 'en-US';
+        speechSynthesis.speak(utterance);
+    }
+    
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.toLowerCase().trim();
+        const correctIdiomLower = currentQuizIdiom.toLowerCase().trim();
+        const similarity = calculateSimilarity(transcript, correctIdiomLower);
+        const score = Math.round(similarity * 10);
+        
+        if (score >= 9) {
+            pronunciationFeedback.className = 'mt-4 p-4 rounded-xl bg-green-100 text-green-800 block';
+            pronunciationFeedback.innerHTML = `<strong class="text-xl">¡Excelente!</strong><br>Tu pronunciación fue muy precisa. Puntaje: <strong>${score}/10</strong>`;
+        } else if (score >= 7) {
+            pronunciationFeedback.className = 'mt-4 p-4 rounded-xl bg-yellow-100 text-yellow-800 block';
+            pronunciationFeedback.innerHTML = `<strong class="text-xl">¡Buen intento!</strong><br>Te acercaste bastante. Tu pronunciación fue: <em>"${transcript}"</em>. Puntaje: <strong>${score}/10</strong>`;
+        } else {
+            pronunciationFeedback.className = 'mt-4 p-4 rounded-xl bg-red-100 text-red-800 block';
+            pronunciationFeedback.innerHTML = `<strong class="text-xl">Sigue practicando.</strong><br>La frase que dijiste fue: <em>"${transcript}"</em>. Puntaje: <strong>${score}/10</strong>`;
+        }
+        
+        // Se detiene la grabación después del resultado
+        isRecording = false;
+        recordBtn.disabled = false;
+        recordBtn.innerHTML = `
+            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            Grabar
+        `;
+    };
+    
+    recognition.onerror = (event) => {
+        console.error('Error de reconocimiento de voz:', event.error);
+        pronunciationFeedback.className = 'mt-4 p-4 rounded-xl bg-red-100 text-red-800 block';
+        pronunciationFeedback.textContent = 'Hubo un error con el reconocimiento de voz. Asegúrate de que tu micrófono esté funcionando.';
+        
+        isRecording = false;
+        recordBtn.disabled = false;
+        recordBtn.innerHTML = `
+            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            Grabar
+        `;
+    };
+
+    function calculateSimilarity(str1, str2) {
+        const set1 = new Set(str1.split(' '));
+        const set2 = new Set(str2.split(' '));
+        const intersectionSize = new Set([...set1].filter(x => set2.has(x))).size;
+        const unionSize = new Set([...set1, ...set2]).size;
+        return unionSize === 0 ? 1 : intersectionSize / unionSize;
+    }
+
+    // --- Inicialización ---
+    window.onload = () => {
+        renderIdioms();
+        renderColombianIdioms();
+        // La sección de inicio ya está visible por defecto
+    };
+</script>
+</body>
+</html>
